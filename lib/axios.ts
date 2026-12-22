@@ -21,8 +21,13 @@ export const api = axios.create({
   },
 });
 
-/** Route KHÔNG thử lại sau 401: /auth/refresh tránh tự gọi lại vô tận, hai route kia 401 là câu trả lời ĐÚNG (sai mật khẩu) chứ không phải token hết hạn. */
-const NO_RETRY = ["/auth/refresh", "/auth/login", "/auth/register"];
+/** Route KHÔNG thử lại sau 401: /auth/refresh tránh tự gọi lại vô tận, ba route kia 401 là câu trả lời ĐÚNG (sai mật khẩu) chứ không phải token hết hạn. */
+const NO_RETRY = [
+  "/auth/refresh",
+  "/auth/login",
+  "/auth/register",
+  "/auth/change-password",
+];
 
 /** Lời refresh đang bay, dùng chung cho mọi request 401 cùng lúc - không gộp thì một trang bắn 6 request thì cả 6 cùng gọi /auth/refresh. */
 let refreshing: Promise<void> | null = null;

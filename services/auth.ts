@@ -28,6 +28,15 @@ export const authService = {
 
   logout: () => api.post<{ ok: true }>("/auth/logout").then((r) => r.data),
 
+  /** Đổi mật khẩu. Backend thu hồi mọi phiên khác và đặt lại cookie cho thiết bị này. */
+  changePassword: (currentPassword: string, newPassword: string) =>
+    api
+      .post<AuthResult>("/auth/change-password", {
+        currentPassword,
+        newPassword,
+      })
+      .then((r) => r.data),
+
   deleteAccount: () =>
     api.delete<{ ok: true }>("/auth/account").then((r) => r.data),
 

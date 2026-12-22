@@ -12,6 +12,7 @@ import {
 } from "@phosphor-icons/react/ssr";
 import { PageHeader } from "@/components/ui/page-header";
 import { SectionCard } from "@/components/ui/section-card";
+import { ChangePasswordCard } from "./change-password-card";
 import { DeleteAccountCard } from "./delete-account-card";
 import { DisplayCard } from "./display-card";
 import { NotificationsCard } from "./notifications-card";
@@ -80,6 +81,8 @@ export function SettingsView() {
             .
           </p>
         </SectionCard>
+
+        <ChangePasswordCard />
 
         <SectionCard
           icon={Shield}
