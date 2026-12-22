@@ -47,8 +47,11 @@ export function ChangePasswordCard() {
     return (
       <SectionCard icon={Key} title="Mật khẩu">
         <p className="max-w-2xl text-sm text-slate-600">
-          Bạn đang đăng nhập bằng Google nên tài khoản chưa có mật khẩu. Cứ tiếp
-          tục đăng nhập bằng Google như hiện nay.
+          Bạn đang đăng nhập bằng Google nên tài khoản chưa có mật khẩu. Cứ
+          tiếp tục đăng nhập bằng Google như hiện nay. Nếu muốn có thêm mật
+          khẩu để đăng nhập, hãy đăng xuất rồi chọn{" "}
+          <span className="font-semibold text-slate-900">Quên mật khẩu?</span>{" "}
+          ở màn hình đăng nhập.
         </p>
       </SectionCard>
     );

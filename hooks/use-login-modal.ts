@@ -1,6 +1,6 @@
 import { create } from "zustand";
 
-type LoginMode = "login" | "register";
+type LoginMode = "login" | "register" | "forgot";
 
 interface LoginModalOptions {
   reason?: string;

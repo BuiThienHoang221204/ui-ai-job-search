@@ -119,7 +119,7 @@ const VENDORS = [
   {
     name: "Resend",
     kind: "Gửi email",
-    gets: "Địa chỉ email của bạn, để gửi mã xác minh email.",
+    gets: "Địa chỉ email của bạn, để gửi mã xác minh email và mã đặt lại mật khẩu.",
   },
   {
     name: "Dịch vụ thông báo của trình duyệt",
@@ -140,7 +140,7 @@ const RETENTION = [
   },
   {
     when: "1 ngày",
-    what: "Thông tin đăng ký chưa nhập mã xác minh xong (email, tên, mật khẩu đã mã hoá một chiều).",
+    what: "Mã xác minh email và mã đặt lại mật khẩu chưa dùng, kèm thông tin đăng ký chưa hoàn tất (email, tên, mật khẩu đã mã hoá một chiều).",
   },
   { when: "90 ngày", what: "Nhật ký lượt gọi AI; bộ đếm lượt của khách." },
   {

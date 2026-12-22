@@ -48,6 +48,18 @@ export const authService = {
   resendCode: (email: string) =>
     api.post<{ ok: true }>("/auth/resend-code", { email }).then((r) => r.data),
 
+  /** Xin mã đặt lại mật khẩu. Luôn thành công, kể cả email chưa có tài khoản — không để lộ email nào đã đăng ký. */
+  forgotPassword: (email: string) =>
+    api
+      .post<{ message: string }>("/auth/forgot-password", { email })
+      .then((r) => r.data),
+
+  /** Đặt lại mật khẩu bằng mã 6 số. Backend thu hồi mọi phiên cũ rồi đăng nhập luôn thiết bị này. */
+  resetPassword: (email: string, code: string, newPassword: string) =>
+    api
+      .post<AuthResult>("/auth/reset-password", { email, code, newPassword })
+      .then((r) => r.data),
+
   /** Lấy thông tin người dùng hiện tại, vai trò đọc tươi từ database. */
   me: () => api.get<AuthUser>("/auth/me").then((r) => r.data),
 };

@@ -12,7 +12,13 @@ import { PRIVACY_PATH, TERMS_PATH } from "@/lib/legal";
 import { authService } from "@/services";
 
 /** Form đăng nhập email/mật khẩu và Google trong modal đăng nhập. */
-export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
+export function LoginForm({
+  onSuccess,
+  onForgotPassword,
+}: {
+  onSuccess: () => void;
+  onForgotPassword?: () => void;
+}) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -69,7 +75,18 @@ export function LoginForm({ onSuccess }: { onSuccess: () => void }) {
       </div>
 
       <div className="space-y-1.5">
-        <Label htmlFor="password">Mật khẩu</Label>
+        <div className="flex items-center justify-between">
+          <Label htmlFor="password">Mật khẩu</Label>
+          {onForgotPassword && (
+            <button
+              type="button"
+              onClick={onForgotPassword}
+              className="text-primary-600 text-xs font-semibold"
+            >
+              Quên mật khẩu?
+            </button>
+          )}
+        </div>
         <Input
           id="password"
           type="password"

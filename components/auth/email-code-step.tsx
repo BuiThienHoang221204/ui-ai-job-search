@@ -4,11 +4,11 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Clock, EnvelopeSimple, ShieldCheck } from "@phosphor-icons/react/ssr";
 import { Button } from "@/components/ui/button";
+import { CODE_LENGTH, CodeBoxes } from "./code-boxes";
 import { apiErrorMessage, apiErrorReason } from "@/lib/axios";
 import { cn } from "@/lib/cn";
 import { authService } from "@/services";
 
-const CODE_LENGTH = 6;
 const RESEND_SECONDS = 60;
 
 interface EmailCodeStepProps {
@@ -128,35 +128,13 @@ export function EmailCodeStep({
         </>
       ) : (
         <>
-          <label className="group relative mx-auto block w-fit cursor-text">
-            <span className="sr-only">Mã xác minh 6 số</span>
-            <input
-              value={code}
-              onChange={(event) => change(event.target.value)}
-              inputMode="numeric"
-              autoComplete="one-time-code"
-              autoFocus
-              disabled={loading}
-              maxLength={CODE_LENGTH}
-              className="absolute inset-0 h-full w-full opacity-0"
-            />
-            <span className="flex gap-2" aria-hidden>
-              {Array.from({ length: CODE_LENGTH }, (_, i) => (
-                <span
-                  key={i}
-                  className={cn(
-                    "grid h-14 w-12 place-items-center rounded-xl border-[1.5px] text-[22px] font-semibold text-slate-900",
-                    error ? "border-red-300 bg-red-50" : "border-slate-200",
-                    i === Math.min(code.length, CODE_LENGTH - 1) &&
-                      !error &&
-                      "group-focus-within:border-primary-600 group-focus-within:ring-4 group-focus-within:ring-primary-50",
-                  )}
-                >
-                  {code[i] ?? ""}
-                </span>
-              ))}
-            </span>
-          </label>
+          <CodeBoxes
+            code={code}
+            onChange={change}
+            error={error}
+            disabled={loading}
+            label="Mã xác minh 6 số"
+          />
           <p
             role={error ? "alert" : undefined}
             className={cn(
